@@ -225,6 +225,3 @@ __marimo__/
 *.py[cod]
 *.db
 alembic/versions/__pycache__/
-alembic/*
-alembic
-alembic/
