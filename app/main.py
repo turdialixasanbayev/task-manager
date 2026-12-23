@@ -2,9 +2,7 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.schemas.root import RootResponse
-
-
-# Base.metadata kodi
+from app.core.lifespan import lifespan
 
 
 app = FastAPI(
@@ -23,6 +21,7 @@ app = FastAPI(
         "identifier": "MIT",
         "url": "https://opensource.org",
     },
+    lifespan=lifespan,
 )
 
 
