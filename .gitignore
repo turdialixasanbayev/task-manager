@@ -222,6 +222,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-*.py[cod]
 *.db
-alembic/versions/__pycache__/

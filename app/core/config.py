@@ -1,10 +1,10 @@
 from pathlib import Path
-from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
 ENV_FILE = BASE_DIR / ".env"
 
 
@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     APP_DESCRIPTION: str
     APP_VERSION: str
     APP_DEBUG: bool
+    APP_SUMMARY: str
 
     DATABASE_URL: str
 
@@ -27,9 +28,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
-
-# helper method (lru_cache) # async bo'lishi shart emas
-@lru_cache(maxsize=128) # by default
-def get_settings() -> Settings:
-    return Settings()

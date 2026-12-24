@@ -1,8 +1,6 @@
 from fastapi import FastAPI
 
-from app.core.config import settings
-from app.schemas.root import RootResponse
-from app.core.lifespan import lifespan
+from app.core import settings
 
 
 app = FastAPI(
@@ -10,7 +8,7 @@ app = FastAPI(
     description=settings.APP_DESCRIPTION,
     version=settings.APP_VERSION,
     debug=settings.APP_DEBUG,
-    summary=settings.APP_DESCRIPTION,
+    summary=settings.APP_SUMMARY,
     contact={
         "name": "Turdiali Xasanbayev",
         "email": "turdialixasanbayev662@gmail.com",
@@ -21,13 +19,4 @@ app = FastAPI(
         "identifier": "MIT",
         "url": "https://opensource.org",
     },
-    lifespan=lifespan,
 )
-
-
-# app include router kodi
-
-
-@app.get("/")
-async def root() -> RootResponse:
-    return RootResponse()

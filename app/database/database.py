@@ -3,9 +3,8 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     AsyncSession,
 )
-from collections.abc import AsyncGenerator
 
-from app.core.config import settings
+from app.core import settings
 
 
 engine = create_async_engine(
@@ -21,6 +20,6 @@ AsyncSessionLocal = async_sessionmaker(
 )
 
 
-async def get_db() -> AsyncGenerator[AsyncSession, None]:
+async def get_db():
     async with AsyncSessionLocal() as session:
         yield session
