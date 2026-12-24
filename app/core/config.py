@@ -11,9 +11,9 @@ ENV_FILE = BASE_DIR / ".env"
 class Settings(BaseSettings):
     APP_NAME: str
     APP_DESCRIPTION: str
+    APP_SUMMARY: str
     APP_VERSION: str
     APP_DEBUG: bool
-    APP_SUMMARY: str
 
     DATABASE_URL: str
 
