@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     APP_VERSION: str
     APP_DEBUG: bool
 
+    API_VERSION: str
+
     DATABASE_URL: str
 
     JWT_SECRET_KEY: str
@@ -30,3 +32,5 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+OAUTH_SCHEME_TOKEN_URL = f"/api/{settings.API_VERSION}/auth/login"
