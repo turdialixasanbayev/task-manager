@@ -4,6 +4,7 @@ from fastapi.security import OAuth2PasswordBearer
 from jwt import InvalidTokenError
 
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -38,7 +39,7 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession
         raise credentials_exception
 
     result = await db.execute(
-        select(User).where(User.id == user_id)
+        select(User).options(selectinload(User.profile)).where(User.id == user_id)
     )
 
     user = result.scalar_one_or_none()
