@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.core import settings
+from app.routers import general_api_router
 
 
 app = FastAPI(
@@ -15,3 +16,5 @@ app = FastAPI(
         "url": "https://www.xasanbayev.uz/",
     },
 )
+
+app.include_router(general_api_router)
