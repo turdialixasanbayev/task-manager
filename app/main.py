@@ -14,9 +14,4 @@ app = FastAPI(
         "email": "turdialixasanbayev662@gmail.com",
         "url": "https://www.xasanbayev.uz/",
     },
-    license_info={
-        "name": "MIT License",
-        "identifier": "MIT",
-        "url": "https://opensource.org",
-    },
 )
