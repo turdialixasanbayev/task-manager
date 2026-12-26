@@ -1,4 +1,8 @@
-from fastapi import Depends, HTTPException, status
+from fastapi import (
+    Depends,
+    HTTPException,
+    status,
+)
 from fastapi.security import OAuth2PasswordBearer
 
 from jwt import InvalidTokenError
@@ -9,7 +13,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from .database import get_db
 from app.models import User
-from app.core import decode_access_token, OAUTH_SCHEME_TOKEN_URL
+from app.core import (
+    decode_access_token,
+    OAUTH_SCHEME_TOKEN_URL,
+)
 
 
 oauth2_scheme = OAuth2PasswordBearer(
@@ -17,7 +24,10 @@ oauth2_scheme = OAuth2PasswordBearer(
 )
 
 
-async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db)) -> User:
+async def get_current_user(
+        token: str = Depends(oauth2_scheme),
+        db: AsyncSession = Depends(get_db),
+    ) -> User:
 
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -35,7 +45,11 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession
 
         user_id = int(subject)
 
-    except (InvalidTokenError, ValueError, TypeError):
+    except (
+        InvalidTokenError,
+        ValueError,
+        TypeError,
+    ):
         raise credentials_exception
 
     result = await db.execute(

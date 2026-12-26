@@ -1,11 +1,21 @@
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+)
 
 
 class ProfileUpdate(BaseModel):
-    full_name: str | None = Field(default=None, max_length=100)
-    bio: str | None = Field(default=None, max_length=500)
+    full_name: str | None = Field(
+        default=None,
+        max_length=100,
+    )
+    bio: str | None = Field(
+        default=None,
+        max_length=500,
+    )
     birth_date: date | None = None
 
 
