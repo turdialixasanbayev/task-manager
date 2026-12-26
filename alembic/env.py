@@ -1,4 +1,5 @@
 import asyncio
+
 from logging.config import fileConfig
 
 from sqlalchemy import pool
@@ -10,6 +11,7 @@ from alembic import context
 from app.core import settings
 from app.database import Base
 from app import models
+
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

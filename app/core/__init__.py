@@ -1,4 +1,7 @@
-from .config import settings, OAUTH_SCHEME_TOKEN_URL
+from .config import (
+    settings,
+    OAUTH_SCHEME_TOKEN_URL,
+)
 from .security import (
     hash_password,
     verify_password,

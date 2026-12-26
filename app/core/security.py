@@ -1,6 +1,11 @@
-from datetime import datetime, timedelta, timezone
-
 import jwt
+
+from datetime import (
+    datetime,
+    timedelta,
+    timezone,
+)
+
 from pwdlib import PasswordHash
 
 from app.core import settings
@@ -13,7 +18,10 @@ def hash_password(password: str) -> str:
     return password_hash.hash(password)
 
 
-def verify_password(password: str, hashed_password: str) -> bool:
+def verify_password(
+    password: str,
+    hashed_password: str,
+) -> bool:
     return password_hash.verify(password, hashed_password)
 
 

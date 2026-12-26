@@ -1,9 +1,13 @@
 from pathlib import Path
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import (
+    BaseSettings,
+    SettingsConfigDict,
+)
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
 
 ENV_FILE = BASE_DIR / ".env"
 
@@ -32,5 +36,6 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
 
 OAUTH_SCHEME_TOKEN_URL = f"/api/{settings.API_VERSION}/auth/login"
