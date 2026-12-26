@@ -222,6 +222,12 @@ Tasklar yaratilgan vaqt bo‘yicha yangisidan eskisiga qarab tartiblanadi.
 - Profil ma’lumotlari uchun tegishli validatsiya qoidalari qo‘llanadi.
 - Sana va vaqt qiymatlari ISO 8601 formatida, UTC asosida qaytariladi.
 
+## Versiyalar
+
+Python - 3.14 + (shart)
+
+- typing.TYPE_CHECKING ishlatilgan shuning uchun Python 3.14 + versiyada bo'lishi shart
+
 ## HTTP Status Codes
 
 | Status | Tavsif |
