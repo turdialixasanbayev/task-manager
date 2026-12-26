@@ -1,13 +1,29 @@
-from fastapi import APIRouter, Depends, status, Query, HTTPException
+from fastapi import (
+    APIRouter,
+    Depends,
+    status,
+    Query,
+    HTTPException,
+    Path,
+)
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from sqlalchemy import select, func
 
-from app.schemas import TaskCreate, TaskRead, TaskList
+from app.schemas import (
+    TaskCreate,
+    TaskRead,
+    TaskList,
+    TaskUpdate,
+)
 from app.dependencies import get_current_user
-from app.models import Task, User, TaskStatus
 from app.database import get_db
+from app.models import (
+    Task,
+    User,
+    TaskStatus,
+)
 
 
 router = APIRouter(
@@ -90,7 +106,7 @@ async def get_tasks(
     status_code=status.HTTP_200_OK,
 )
 async def get_task(
-    task_id: int,
+    task_id: int = Path(gt=0),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> TaskRead:
@@ -111,3 +127,70 @@ async def get_task(
         )
 
     return task
+
+
+@router.patch(
+    "/{task_id}",
+    response_model=TaskRead,
+    status_code=status.HTTP_200_OK,
+)
+async def update_task(
+    task_data: TaskUpdate,
+    task_id: int = Path(gt=0),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> TaskRead:
+
+    result = await db.execute(
+        select(Task).where(
+            Task.id == task_id,
+            Task.owner_id == current_user.id,
+        )
+    )
+
+    task = result.scalar_one_or_none()
+
+    if task is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Task not found",
+        )
+
+    update_data = task_data.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
+        setattr(task, field, value)
+
+    await db.commit()
+    await db.refresh(task)
+
+    return task
+
+
+@router.delete(
+    "/{task_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def delete_task(
+    task_id: int = Path(gt=0),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+
+    result = await db.execute(
+        select(Task).where(
+            Task.id == task_id,
+            Task.owner_id == current_user.id,
+        )
+    )
+
+    task = result.scalar_one_or_none()
+
+    if task is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Task not found",
+        )
+
+    await db.delete(task)
+    await db.commit()
