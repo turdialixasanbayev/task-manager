@@ -9,7 +9,10 @@ from fastapi import (
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from sqlalchemy import select, func
+from sqlalchemy import (
+    select,
+    func,
+)
 
 from app.schemas import (
     TaskCreate,
@@ -17,7 +20,10 @@ from app.schemas import (
     TaskList,
     TaskUpdate,
 )
-from app.dependencies import get_current_user, get_db
+from app.dependencies import (
+    get_current_user,
+    get_db,
+)
 from app.models import (
     Task,
     User,

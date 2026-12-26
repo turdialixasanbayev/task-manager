@@ -15,7 +15,10 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.dependencies import get_db
-from app.models import User, Profile
+from app.models import (
+    User,
+    Profile,
+)
 from app.schemas import (
     UserCreate,
     UserRead,
@@ -28,11 +31,22 @@ from app.core import (
 )
 
 
-router = APIRouter(prefix="/auth", tags=["Authentication"])
+router = APIRouter(
+    prefix="/auth",
+    tags=["Authentication"],
+)
 
 
-@router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)
-async def register(user_data: UserCreate, db: AsyncSession = Depends(get_db)) -> UserRead:
+@router.post(
+    "/register",
+    response_model=UserRead,
+    status_code=status.HTTP_201_CREATED,
+)
+async def register(
+    user_data: UserCreate,
+    db: AsyncSession = Depends(get_db),
+) -> UserRead:
+    
     result = await db.execute(
         select(User).where(User.email == user_data.email)
     )
@@ -75,8 +89,15 @@ async def register(user_data: UserCreate, db: AsyncSession = Depends(get_db)) ->
     return user
 
 
-@router.post("/login", response_model=Token, status_code=status.HTTP_200_OK)
-async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)) -> Token:
+@router.post(
+    "/login",
+    response_model=Token,
+    status_code=status.HTTP_200_OK,
+)
+async def login(
+    form_data: OAuth2PasswordRequestForm = Depends(),
+    db: AsyncSession = Depends(get_db),
+) -> Token:
 
     result = await db.execute(
         select(User).where(User.email == form_data.username)

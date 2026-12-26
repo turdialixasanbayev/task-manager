@@ -6,7 +6,10 @@ from fastapi import (
     status,
 )
 
-from app.dependencies import get_current_user, get_db
+from app.dependencies import (
+    get_current_user,
+    get_db,
+)
 from app.models import User
 from app.schemas import (
     UserRead,
@@ -15,15 +18,29 @@ from app.schemas import (
 )
 
 
-router = APIRouter(prefix="/users", tags=["Users"])
+router = APIRouter(
+    prefix="/users",
+    tags=["Users"],
+)
 
 
-@router.get("/me", response_model=UserRead, status_code=status.HTTP_200_OK)
-async def get_me(current_user: User = Depends(get_current_user)) -> UserRead:
+@router.get(
+    "/me",
+    response_model=UserRead,
+    status_code=status.HTTP_200_OK,
+)
+async def get_me(
+    current_user: User = Depends(get_current_user),
+) -> UserRead:
+
     return current_user
 
 
-@router.patch("/me/profile", response_model=ProfileRead, status_code=status.HTTP_200_OK)
+@router.patch(
+    "/me/profile",
+    response_model=ProfileRead,
+    status_code=status.HTTP_200_OK,
+)
 async def update_profile(
     profile_data: ProfileUpdate,
     current_user: User = Depends(get_current_user),

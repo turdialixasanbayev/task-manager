@@ -7,7 +7,9 @@ from .user import router as user_router
 from .task import router as task_router
 
 
-general_api_router = APIRouter(prefix=f"/api/{settings.API_VERSION}")
+general_api_router = APIRouter(
+    prefix=f"/api/{settings.API_VERSION}",
+)
 
 
 general_api_router.include_router(auth_router)
