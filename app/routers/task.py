@@ -17,8 +17,7 @@ from app.schemas import (
     TaskList,
     TaskUpdate,
 )
-from app.dependencies import get_current_user
-from app.database import get_db
+from app.dependencies import get_current_user, get_db
 from app.models import (
     Task,
     User,
