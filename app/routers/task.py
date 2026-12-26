@@ -37,6 +37,12 @@ router = APIRouter(
 )
 
 
+task_not_found_exception = HTTPException(
+    status_code=404,
+    detail="Task not found",
+)
+
+
 @router.post(
     "",
     response_model=TaskRead,
@@ -90,7 +96,7 @@ async def get_tasks(
     result = await db.execute(
         select(Task)
         .where(*filters)
-        .order_by(Task.created_at.desc())
+        .order_by(Task.created_at.desc(), Task.id.desc())
         .limit(limit)
         .offset(offset)
     )
@@ -126,10 +132,7 @@ async def get_task(
     task = result.scalar_one_or_none()
 
     if task is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Task not found",
-        )
+        raise task_not_found_exception
 
     return task
 
@@ -156,10 +159,7 @@ async def update_task(
     task = result.scalar_one_or_none()
 
     if task is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Task not found",
-        )
+        raise task_not_found_exception
 
     update_data = task_data.model_dump(exclude_unset=True)
 
@@ -192,10 +192,7 @@ async def delete_task(
     task = result.scalar_one_or_none()
 
     if task is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Task not found",
-        )
+        raise task_not_found_exception
 
     await db.delete(task)
     await db.commit()

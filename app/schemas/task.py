@@ -1,6 +1,7 @@
 from datetime import (
     date,
     datetime,
+    timezone,
 )
 
 from pydantic import (
@@ -14,6 +15,8 @@ from app.models import TaskStatus
 
 
 class TaskCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     title: str = Field(
         min_length=1,
         max_length=200,
@@ -55,6 +58,13 @@ class TaskRead(BaseModel):
     status: TaskStatus
     due_date: date | None
     created_at: datetime
+
+    @field_validator("created_at")
+    @classmethod
+    def set_utc(cls, value: datetime) -> datetime:
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
 
 
 class TaskList(BaseModel):

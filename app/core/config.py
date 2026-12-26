@@ -1,5 +1,8 @@
 from pathlib import Path
 
+from typing import Literal
+from pydantic import Field
+
 from pydantic_settings import (
     BaseSettings,
     SettingsConfigDict,
@@ -23,8 +26,8 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str
 
-    JWT_SECRET_KEY: str
-    JWT_ALGORITHM: str
+    JWT_SECRET_KEY: str = Field(min_length=32)
+    JWT_ALGORITHM: Literal["HS256"]
 
     ACCESS_TOKEN_EXPIRE_MINUTES: int
 

@@ -10,6 +10,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     Enum as SQLAlchemyEnum,
+    Index,
 )
 from sqlalchemy import (
     ForeignKey,
@@ -36,6 +37,9 @@ class TaskStatus(str, Enum):
 
 class Task(Base):
     __tablename__ = "tasks"
+    __table_args__ = (
+        Index("ix_tasks_owner_created", "owner_id", "created_at"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
 

@@ -7,6 +7,8 @@ from fastapi import (
 
 from fastapi.security import OAuth2PasswordRequestForm
 
+from fastapi.concurrency import run_in_threadpool
+
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
@@ -37,6 +39,12 @@ router = APIRouter(
 )
 
 
+existing_exception = HTTPException(
+    status_code=status.HTTP_409_CONFLICT,
+    detail="Email already registered",
+)
+
+
 @router.post(
     "/register",
     response_model=UserRead,
@@ -54,14 +62,11 @@ async def register(
     existing_user = result.scalar_one_or_none()
 
     if existing_user is not None:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email already registered",
-        )
+        raise existing_exception
 
     user = User(
         email=user_data.email,
-        hashed_password=hash_password(user_data.password),
+        hashed_password=await run_in_threadpool(hash_password, user_data.password),
     )
 
     user.profile = Profile()
@@ -73,10 +78,7 @@ async def register(
     except IntegrityError:
         await db.rollback()
 
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email already registered",
-        )
+        raise existing_exception
 
     result = await db.execute(
         select(User)
@@ -105,7 +107,8 @@ async def login(
 
     user = result.scalar_one_or_none()
 
-    if user is None or not verify_password(
+    if user is None or not await run_in_threadpool(
+        verify_password,
         form_data.password,
         user.hashed_password,
     ):
