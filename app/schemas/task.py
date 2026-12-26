@@ -7,6 +7,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    field_validator,
 )
 
 from app.models import TaskStatus
@@ -36,6 +37,13 @@ class TaskUpdate(BaseModel):
     )
     status: TaskStatus = None
     due_date: date | None = None
+
+    @field_validator("title", "status")
+    @classmethod
+    def reject_null(cls, value):
+        if value is None:
+            raise ValueError("Maydon null bo'la olmaydi.")
+        return value
 
 
 class TaskRead(BaseModel):

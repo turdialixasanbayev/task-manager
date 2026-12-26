@@ -71,7 +71,7 @@ async def create_task(
 async def get_tasks(
     status_filter: TaskStatus | None = Query(default=None, alias="status"),
     limit: int = Query(default=20, ge=1, le=100),
-    offset: int = Query(default=0, ge=0),
+    offset: int = Query(default=0, ge=0, le=2**63 - 1),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> TaskList:
@@ -111,7 +111,7 @@ async def get_tasks(
     status_code=status.HTTP_200_OK,
 )
 async def get_task(
-    task_id: int = Path(gt=0),
+    task_id: int = Path(gt=0, le=2**63 - 1),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> TaskRead:
@@ -141,7 +141,7 @@ async def get_task(
 )
 async def update_task(
     task_data: TaskUpdate,
-    task_id: int = Path(gt=0),
+    task_id: int = Path(gt=0, le=2**63 - 1),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> TaskRead:
@@ -177,7 +177,7 @@ async def update_task(
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def delete_task(
-    task_id: int = Path(gt=0),
+    task_id: int = Path(gt=0, le=2**63 - 1),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
